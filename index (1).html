@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A Christmas letter for Nana</title>
+<meta name="claude:search" content="A Christmas letter inside a tappable envelope with string lights and falling snow. Tap the holly seal, read the letter to the end. Red gift envelope with gold ribbon on a pine green night, candy cane letter border.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#fffaf0;--ink:#26301f;--red:#b3141f;--red-dk:#8c0f18;--green:#1f6b45;--gold:#f0c24b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#f3ecda}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 25%,#17503a,#071a14 75%) #071a14;font-family:"Kalam","Segoe Print",cursive;color:var(--ink);overflow-x:hidden}
+h1,h2,.big{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700}
+.lights{position:relative;z-index:2;display:flex;justify-content:space-around;height:34px;border-top:2px solid #3b5c48}
+.lights i{width:12px;height:19px;margin-top:2px;border-radius:50% 50% 50% 50%/35% 35% 65% 65%;background:var(--c);box-shadow:0 0 14px 3px var(--c);animation:twinkle 1.8s ease-in-out infinite alternate}
+.lights i:nth-child(4n+1){--c:#ff4b4b}.lights i:nth-child(4n+2){--c:#ffd34d;animation-delay:.5s}.lights i:nth-child(4n+3){--c:#4be08a;animation-delay:1s}.lights i:nth-child(4n){--c:#59b8ff;animation-delay:1.4s}
+@keyframes twinkle{to{opacity:.35;box-shadow:0 0 4px 0 var(--c)}}
+.snow{position:fixed;inset:0;pointer-events:none}
+.stage{position:relative;z-index:1;min-height:calc(100vh - 34px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.env-wrap{text-align:center;transition:opacity .5s,transform .5s}
+.env-wrap.gone{opacity:0;transform:translateY(40px)}
+h1{color:#fff4d6;font-size:clamp(34px,10vw,52px);margin:0 0 28px;text-shadow:0 0 18px rgba(240,194,75,.5)}
+.envelope{position:relative;display:block;width:min(86vw,380px);aspect-ratio:3/2;margin:0 auto;border:0;padding:0;background:none;cursor:pointer;perspective:900px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.5))}
+.envelope:focus-visible{outline:3px solid var(--gold);outline-offset:8px}
+.env-body,.env-front,.flap{position:absolute;left:0;top:0;width:100%}
+.env-body{height:100%;background:var(--red-dk);border-radius:8px}
+.env-front{height:100%;background:linear-gradient(90deg,transparent 46%,var(--gold) 46% 54%,transparent 54%) ,var(--red);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
+.flap{height:60%;z-index:3;transform-origin:top;background:#c9222e;border-top:5px solid var(--gold);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .8s,z-index 0s .4s}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.seal{position:absolute;left:50%;top:60%;z-index:4;width:68px;height:68px;margin:-34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:radial-gradient(circle at 35% 30%,#ffe69a,#d39b22 70%);box-shadow:0 3px 9px rgba(0,0,0,.45);transition:.3s}
+.open .seal{opacity:0;transform:scale(.6)}
+.to{position:absolute;bottom:7%;left:8%;z-index:2;background:var(--paper);padding:2px 14px;border-radius:4px;font-weight:700;font-size:19px;transform:rotate(-4deg)}
+.hint{color:#fff4d6;font-size:18px;margin-top:26px}
+.trees{font-size:34px;margin:4px 0 0;letter-spacing:12px}
+.letter-wrap{display:none;width:min(94vw,560px);padding:16px 0 40px}
+.letter-wrap.show{display:block;animation:rise .9s both}
+@keyframes rise{from{opacity:0;transform:translateY(60px)}}
+.frame{padding:10px;border-radius:14px;background:repeating-linear-gradient(45deg,var(--red) 0 12px,#fff 12px 24px);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.letter{background:var(--paper);border-radius:7px;padding:clamp(20px,6vw,42px)}
+.letter h2{text-align:center;color:var(--green);font-size:clamp(30px,8vw,42px);margin:0 0 14px;line-height:1.2}
+.letter p{margin:0 0 17px;font-size:clamp(17px,4.4vw,20px);line-height:1.75}
+.letter .greet{font-weight:700;color:var(--red)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="env-wrap" id="envWrap">
+    <h1>Merry Christmas, Nana</h1>
+    <button type="button" class="envelope" id="envelope" aria-label="Open the envelope">
+      <div class="env-body"></div>
+      <div class="env-front"></div>
+      <div class="flap"></div>
+      <div class="to">For: Nana 🎁</div>
+      <div class="seal" aria-hidden="true">🎄</div>
+    </button>
+    <p class="hint">Tap the envelope</p>
+    <div class="trees" aria-hidden="true">🎄⛄🎄</div>
+  </div>
+
+  <div class="letter-wrap" id="letterWrap">
+    <div class="frame"><article class="letter">
+      <h2>🎄 Merry Christmas 🎄</h2>
+      <p class="greet">To Nana,</p>
+      <p>To my middle child in triplets hahahaha</p>
+      <p>Anak.. I saw your repost on tiktok one night and I can't help but I cry.. Right there and then, I wanna hug you so tight.. I don't know your pain and no matter how many words of wisdom I give you, hinding hindi non matatakpan ang sakit na nararamdaman mo. But despite that pain I truly admire how you face everyday head on..I truly admire you being strong and the wisdom you carry.. May this coming year be a year in which God gives you your heart's most desired wish.. May life be always good and less cruel to all of us..</p>
+      <p>I love you anak.. I am so thankful that you're my daughter kahit sa game pa..</p>
+      <p>Please know that even your always strong.. Andito pa rin kami sa tabi mo na pwede mong sandalan ha..</p>
+      <p>Merry Christmas and Happy New Year.</p>
+      <p class="greet">From : Mama</p>
+    </article></div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var env=$('envelope'),wrap=$('envWrap'),lw=$('letterWrap');
+  for(var b=0;b<14;b++)$('lights').appendChild(document.createElement('i'));
+  env.addEventListener('click',function(){
+    if(env.classList.contains('open'))return;
+    env.classList.add('open');
+    setTimeout(function(){wrap.classList.add('gone')},1000);
+    setTimeout(function(){wrap.style.display='none';lw.classList.add('show');scrollTo(0,0)},1500);
+  });
+  var cv=$('snow'),ctx=cv.getContext('2d'),W,H,flakes=[];
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(var k=0;k<80;k++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.5,s:.3+Math.random()*.9,d:Math.random()*6});
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function tick(){
+    ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(255,255,255,.8)';
+    flakes.forEach(function(f){
+      f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.4;
+      if(f.y>H){f.y=-4;f.x=Math.random()*W}
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.283);ctx.fill();
+    });
+    if(!reduce)requestAnimationFrame(tick);
+  })();
+})();
+</script>
+</body>
+</html>
